@@ -33,13 +33,11 @@
     <div class="header-text">Thoughts & Invention</div>
     <div class="divider"></div>
     <div class="author">Shuhei Cormier</div>
-    <a href="https://almostwipeout.github.io/livellm/" target="_blank" style="text-decoration: none;">
-        <div class="logo-container" id="logoContainer">
-            <img src="logomount.png" class="bw-layer logo-img" alt="Logo">
-            <img src="logomount.png" class="color-layer logo-img" alt="Logo">
-            <canvas class="lightning-canvas" id="lightningCanvas"></canvas>
-        </div>
-    </a>
+    <div class="logo-container" id="logoContainer">
+        <img src="logomount.png" class="bw-layer logo-img" alt="Logo">
+        <img src="logomount.png" class="color-layer logo-img" alt="Logo">
+        <canvas class="lightning-canvas" id="lightningCanvas"></canvas>
+    </div>
     <div class="title">LIVE LLM</div>
     <div class="subtitle">X = TO LISTEN / Y = TO LIVE</div>
     <div class="footer-text">semi-intelligence ?</div>
@@ -116,6 +114,7 @@
         }
         container.addEventListener('mouseenter', () => { isHovering = true; title.classList.add('active'); subtitle.classList.add('active'); for (let i = 0; i < 2 + Math.floor(Math.random() * 2); i++) setTimeout(() => lightnings.push(new DelicateLightning()), i * 100); if (!animationId) animate(); });
         container.addEventListener('mouseleave', () => { isHovering = false; title.classList.remove('active'); subtitle.classList.remove('active'); });
+        container.addEventListener('click', () => { window.top.location.href = 'https://almostwipeout.github.io/livellm/'; });
         animate();
     </script>
 </body>
