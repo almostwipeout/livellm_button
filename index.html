@@ -1,4 +1,4 @@
-h<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -18,7 +18,7 @@ h<!DOCTYPE html>
             overflow: hidden;
         }
         .header-text, .author, .title, .subtitle, .footer-text, .instructions, .divider, .dotted-line { display: none; }
-        .logo-container { position: relative; width: 280px; height: 280px; cursor: pointer; }
+        .logo-container { position: relative; width: 150px; height: 150px; cursor: pointer; }
         .logo-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity 0.4s ease, filter 0.4s ease; }
         .bw-layer { opacity: 0; z-index: 1; }
         .color-layer { opacity: 0; z-index: 2; }
@@ -33,11 +33,13 @@ h<!DOCTYPE html>
     <div class="header-text">Thoughts & Invention</div>
     <div class="divider"></div>
     <div class="author">Shuhei Cormier</div>
-    <div class="logo-container" id="logoContainer">
-        <img src="logomount.png" class="bw-layer logo-img" alt="Logo">
-        <img src="logomount.png" class="color-layer logo-img" alt="Logo">
-        <canvas class="lightning-canvas" id="lightningCanvas"></canvas>
-    </div>
+    <a href="https://almostwipeout.github.io/livellm/" target="_blank" style="text-decoration: none;">
+        <div class="logo-container" id="logoContainer">
+            <img src="logomount.png" class="bw-layer logo-img" alt="Logo">
+            <img src="logomount.png" class="color-layer logo-img" alt="Logo">
+            <canvas class="lightning-canvas" id="lightningCanvas"></canvas>
+        </div>
+    </a>
     <div class="title">LIVE LLM</div>
     <div class="subtitle">X = TO LISTEN / Y = TO LIVE</div>
     <div class="footer-text">semi-intelligence ?</div>
@@ -66,12 +68,12 @@ h<!DOCTYPE html>
             constructor() { this.segments = []; this.alpha = 0.8; this.generatePath(); }
             generatePath() {
                 const cx = canvas.width / 2, cy = canvas.height / 2;
-                const startRadius = 80 + Math.random() * 40;
+                const startRadius = 40 + Math.random() * 20;
                 const startAngle = Math.random() * Math.PI * 2;
                 let x = cx + Math.cos(startAngle) * startRadius;
                 let y = cy + Math.sin(startAngle) * startRadius;
                 const steps = 3 + Math.floor(Math.random() * 4);
-                const stepLength = 15 + Math.random() * 25;
+                const stepLength = 10 + Math.random() * 15;
                 let angle = startAngle + (Math.random() - 0.5) * 2;
                 for (let i = 0; i < steps; i++) {
                     angle += (Math.random() - 0.5) * 1.2;
@@ -80,7 +82,7 @@ h<!DOCTYPE html>
                     this.segments.push({ x1: x, y1: y, x2: nx, y2: ny, width: 0.5 + Math.random() * 1 });
                     if (Math.random() > 0.7) {
                         const branchAngle = angle + (Math.random() - 0.5) * 2;
-                        const branchLen = 8 + Math.random() * 15;
+                        const branchLen = 5 + Math.random() * 10;
                         this.segments.push({ x1: nx, y1: ny, x2: nx + Math.cos(branchAngle) * branchLen, y2: ny + Math.sin(branchAngle) * branchLen, width: 0.3 + Math.random() * 0.5 });
                     }
                     x = nx; y = ny;
@@ -102,7 +104,7 @@ h<!DOCTYPE html>
             draw() { ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fillStyle = `rgba(255, 240, 220, ${this.alpha})`; ctx.fill(); this.alpha -= 0.015; this.size *= 0.98; }
         }
         class StaticSpark {
-            constructor() { const cx = canvas.width / 2, cy = canvas.height / 2; const radius = 90 + Math.random() * 50; const angle = Math.random() * Math.PI * 2; this.x = cx + Math.cos(angle) * radius; this.y = cy + Math.sin(angle) * radius; this.alpha = 0.7; this.size = 0.5 + Math.random() * 1.5; }
+            constructor() { const cx = canvas.width / 2, cy = canvas.height / 2; const radius = 45 + Math.random() * 25; const angle = Math.random() * Math.PI * 2; this.x = cx + Math.cos(angle) * radius; this.y = cy + Math.sin(angle) * radius; this.alpha = 0.7; this.size = 0.5 + Math.random() * 1.5; }
             draw() { const flicker = Math.random() > 0.3 ? 1 : 0.3; ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fillStyle = `rgba(255, 250, 240, ${this.alpha * flicker})`; ctx.fill(); this.alpha -= 0.02; }
         }
         function animate() {
